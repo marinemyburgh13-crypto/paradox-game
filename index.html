@@ -1,0 +1,3285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PARADOX</title>
+
+<style>
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+:root {
+    --bg: #0b0b12;
+    --panel: #141420;
+    --panel2: #1b1b2a;
+    --text: #f5f5ff;
+    --muted: #a9a9bc;
+    --accent: #a78bfa;
+    --accent2: #7c3aed;
+    --danger: #ff6b8a;
+    --success: #75e6a5;
+    --border: rgba(255,255,255,.1);
+    --shadow: rgba(0,0,0,.35);
+}
+
+body.light {
+    --bg: #f5f3ff;
+    --panel: #ffffff;
+    --panel2: #eeeafd;
+    --text: #171522;
+    --muted: #686476;
+    --accent: #7c3aed;
+    --accent2: #6d28d9;
+    --danger: #d94666;
+    --success: #16834b;
+    --border: rgba(20,15,40,.12);
+    --shadow: rgba(40,30,80,.15);
+}
+
+html,
+body {
+    min-height: 100%;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background:
+        radial-gradient(circle at 20% 20%, rgba(124,58,237,.14), transparent 30%),
+        radial-gradient(circle at 80% 70%, rgba(167,139,250,.10), transparent 28%),
+        var(--bg);
+    color: var(--text);
+    transition: background .35s ease, color .35s ease;
+    overflow-x: hidden;
+}
+
+button,
+input {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+.screen {
+    min-height: 100vh;
+    width: 100%;
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* ---------------- LOGO ---------------- */
+
+.logo {
+    font-weight: 900;
+    letter-spacing: 4px;
+    font-size: clamp(1.7rem, 4vw, 2.5rem);
+    color: var(--text);
+}
+
+.logo-glitch {
+    display: inline-block;
+    min-width: 9ch;
+}
+
+/* ---------------- PAGE 1 ---------------- */
+
+#buttonRoom {
+    position: relative;
+    min-height: 100vh;
+    overflow: hidden;
+}
+
+.room-header {
+    position: absolute;
+    top: 28px;
+    left: 50%;
+    transform: translateX(-50%);
+    text-align: center;
+    z-index: 2;
+    pointer-events: none;
+}
+
+.room-header p {
+    margin-top: 8px;
+    color: var(--muted);
+    font-size: .85rem;
+}
+
+.trick-button {
+    position: absolute;
+    border: 1px solid var(--border);
+    background: var(--panel);
+    color: var(--text);
+    border-radius: 13px;
+    padding: 13px 18px;
+    box-shadow: 0 10px 28px var(--shadow);
+    transition: transform .18s ease, box-shadow .18s ease, background .18s ease;
+    max-width: 220px;
+}
+
+.trick-button:hover {
+    transform: scale(1.06) rotate(var(--rot));
+    box-shadow: 0 15px 35px var(--shadow);
+    background: var(--panel2);
+}
+
+.trick-button:active {
+    transform: scale(.96);
+}
+
+/* ---------------- GENERAL ---------------- */
+
+.container {
+    width: min(900px, calc(100% - 32px));
+    margin: 0 auto;
+}
+
+.center-screen {
+    min-height: 100vh;
+    display: grid;
+    place-items: center;
+    padding: 40px 0;
+}
+
+.card {
+    width: min(720px, 100%);
+    background: rgba(20,20,32,.88);
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 24px;
+    padding: clamp(24px, 5vw, 46px);
+    box-shadow: 0 25px 70px var(--shadow);
+}
+
+body.light .card {
+    background: rgba(255,255,255,.9);
+}
+
+.subtitle {
+    color: var(--muted);
+    line-height: 1.65;
+    margin-top: 10px;
+}
+
+.section {
+    margin-top: 30px;
+}
+
+.section-title {
+    font-size: .82rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 13px;
+}
+
+input[type="text"] {
+    width: 100%;
+    border: 1px solid var(--border);
+    background: var(--panel2);
+    color: var(--text);
+    border-radius: 13px;
+    padding: 15px 16px;
+    outline: none;
+}
+
+input[type="text"]:focus {
+    border-color: var(--accent);
+}
+
+.name-row {
+    display: flex;
+    gap: 10px;
+}
+
+.name-row input {
+    flex: 1;
+}
+
+.btn {
+    border: 0;
+    border-radius: 13px;
+    padding: 13px 17px;
+    background: var(--accent);
+    color: white;
+    font-weight: 700;
+    transition: transform .15s ease, filter .15s ease;
+}
+
+.btn:hover {
+    transform: translateY(-2px);
+    filter: brightness(1.08);
+}
+
+.btn.secondary {
+    background: var(--panel2);
+    color: var(--text);
+    border: 1px solid var(--border);
+}
+
+.btn.full {
+    width: 100%;
+    margin-top: 25px;
+    padding: 16px;
+    font-size: 1rem;
+}
+
+.length-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+}
+
+.length-card {
+    border: 1px solid var(--border);
+    background: var(--panel2);
+    color: var(--text);
+    border-radius: 16px;
+    padding: 17px;
+    text-align: left;
+    transition: border .2s ease, transform .2s ease, background .2s ease;
+}
+
+.length-card:hover {
+    transform: translateY(-2px);
+}
+
+.length-card.selected {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 2px rgba(167,139,250,.12);
+}
+
+.length-card strong {
+    display: block;
+    font-size: 1rem;
+    margin-bottom: 5px;
+}
+
+.length-card span {
+    display: block;
+    color: var(--muted);
+    font-size: .82rem;
+    line-height: 1.45;
+}
+
+.mode-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+}
+
+.mode-toggle {
+    display: flex;
+    gap: 8px;
+}
+
+.mode-toggle button {
+    border: 1px solid var(--border);
+    background: var(--panel2);
+    color: var(--text);
+    padding: 9px 12px;
+    border-radius: 10px;
+}
+
+.mode-toggle button.active {
+    border-color: var(--accent);
+}
+
+/* ---------------- GAME ---------------- */
+
+.game-top {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    padding: 17px 20px;
+    background: rgba(11,11,18,.8);
+    backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--border);
+}
+
+body.light .game-top {
+    background: rgba(245,243,255,.82);
+}
+
+.game-top-inner {
+    width: min(1000px, 100%);
+    margin: auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+}
+
+.progress-wrap {
+    width: min(260px, 35vw);
+}
+
+.progress-text {
+    color: var(--muted);
+    font-size: .76rem;
+    margin-bottom: 5px;
+    text-align: right;
+}
+
+.progress-bar {
+    height: 6px;
+    background: var(--panel2);
+    border-radius: 99px;
+    overflow: hidden;
+}
+
+.progress-fill {
+    height: 100%;
+    width: 0%;
+    background: var(--accent);
+    transition: width .35s ease;
+}
+
+.game-main {
+    min-height: calc(100vh - 80px);
+    display: grid;
+    place-items: center;
+    padding: 45px 16px 70px;
+}
+
+.question-card {
+    width: min(800px, 100%);
+    text-align: center;
+}
+
+.question-number {
+    color: var(--accent);
+    font-size: .78rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 15px;
+}
+
+.question {
+    font-size: clamp(1.55rem, 4vw, 2.5rem);
+    line-height: 1.25;
+    margin-bottom: 15px;
+}
+
+.question-note {
+    color: var(--muted);
+    line-height: 1.55;
+    max-width: 650px;
+    margin: 0 auto 28px;
+}
+
+.answers {
+    display: grid;
+    gap: 12px;
+    width: min(650px, 100%);
+    margin: auto;
+}
+
+.answer {
+    border: 1px solid var(--border);
+    background: var(--panel);
+    color: var(--text);
+    border-radius: 16px;
+    padding: 17px 20px;
+    text-align: left;
+    transition: transform .18s ease, border .18s ease, background .18s ease;
+}
+
+.answer:hover {
+    transform: translateY(-2px);
+    border-color: var(--accent);
+    background: var(--panel2);
+}
+
+.answer.selected {
+    border-color: var(--accent);
+}
+
+.feedback {
+    min-height: 55px;
+    margin-top: 25px;
+    color: var(--muted);
+    line-height: 1.5;
+}
+
+/* ---------------- NOTICE CHECK ---------------- */
+
+.notice-check {
+    width: min(650px, 100%);
+    margin: 22px auto 0;
+    display: grid;
+    gap: 10px;
+}
+
+.notice-check button {
+    border: 1px solid var(--border);
+    background: var(--panel);
+    color: var(--text);
+    border-radius: 14px;
+    padding: 14px 16px;
+    text-align: left;
+    transition: transform .18s ease, border .18s ease, background .18s ease;
+}
+
+.notice-check button:hover {
+    transform: translateY(-2px);
+    border-color: var(--accent);
+    background: var(--panel2);
+}
+
+/* ---------------- END ---------------- */
+
+.result-card {
+    text-align: center;
+}
+
+.result-symbol {
+    font-size: 4rem;
+    margin-bottom: 10px;
+}
+
+.result-title {
+    font-size: clamp(2rem, 6vw, 3.2rem);
+    margin-bottom: 12px;
+}
+
+.result-text {
+    color: var(--muted);
+    line-height: 1.7;
+    max-width: 650px;
+    margin: 0 auto;
+}
+
+.result-stats {
+    margin: 28px auto;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+}
+
+.stat {
+    padding: 15px;
+    border-radius: 15px;
+    background: var(--panel2);
+    border: 1px solid var(--border);
+}
+
+.stat strong {
+    display: block;
+    font-size: 1.4rem;
+    margin-bottom: 4px;
+}
+
+.stat span {
+    color: var(--muted);
+    font-size: .75rem;
+}
+
+.ending-actions {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+/* ---------------- GLITCH ---------------- */
+
+.logo-eyes {
+    letter-spacing: 2px;
+}
+
+.eye {
+    display: inline-flex;
+    width: 17px;
+    height: 17px;
+    border: 2px solid currentColor;
+    border-radius: 50%;
+    vertical-align: -2px;
+    margin: 0 1px;
+    position: relative;
+    overflow: hidden;
+}
+
+.eye::after {
+    content: "";
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: currentColor;
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+}
+
+.blink .eye {
+    animation: blink .7s ease-in-out 2;
+}
+
+@keyframes blink {
+    0%, 35%, 100% {
+        transform: scaleY(1);
+    }
+
+    45%, 60% {
+        transform: scaleY(.08);
+    }
+}
+
+/* ---------------- TOAST ---------------- */
+
+.toast {
+    position: fixed;
+    left: 50%;
+    bottom: 25px;
+    transform: translate(-50%, 20px);
+    opacity: 0;
+    pointer-events: none;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    color: var(--text);
+    padding: 12px 17px;
+    border-radius: 12px;
+    box-shadow: 0 12px 35px var(--shadow);
+    transition: opacity .25s ease, transform .25s ease;
+    z-index: 100;
+    text-align: center;
+    max-width: calc(100% - 30px);
+}
+
+.toast.show {
+    opacity: 1;
+    transform: translate(-50%, 0);
+}
+
+/* ---------------- MOBILE ---------------- */
+
+@media (max-width: 650px) {
+
+    .length-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .name-row {
+        flex-direction: column;
+    }
+
+    .result-stats {
+        grid-template-columns: 1fr;
+    }
+
+    .game-top-inner {
+        align-items: flex-start;
+    }
+
+    .game-top .logo {
+        font-size: 1.3rem;
+    }
+
+    .progress-wrap {
+        width: 150px;
+    }
+
+    .trick-button {
+        font-size: .75rem;
+        padding: 10px 12px;
+        max-width: 150px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- =========================================================
+     PAGE 1: BUTTON ROOM
+========================================================= -->
+
+<section id="buttonRoom" class="screen">
+
+    <div class="room-header">
+        <div class="logo">PARADOX</div>
+        <p>Choose wisely.</p>
+    </div>
+
+    <button class="trick-button"
+        style="left:8%;top:18%;--rot:-3deg;">
+        PRESS THIS BUTTON
+    </button>
+
+    <button class="trick-button"
+        style="left:36%;top:17%;--rot:2deg;">
+        DO NOT PRESS THIS BUTTON
+    </button>
+
+    <button class="trick-button"
+        style="right:8%;top:21%;--rot:-2deg;">
+        PRESS THIS ONE INSTEAD
+    </button>
+
+    <button class="trick-button"
+        style="left:18%;top:37%;--rot:3deg;">
+        THIS IS THE REAL BUTTON
+    </button>
+
+    <button class="trick-button"
+        style="left:47%;top:34%;--rot:-4deg;">
+        IGNORE THIS BUTTON
+    </button>
+
+    <button class="trick-button"
+        style="right:16%;top:39%;--rot:2deg;">
+        DON'T CLICK ME
+    </button>
+
+    <button class="trick-button"
+        style="left:5%;top:57%;--rot:2deg;">
+        CLICK ME
+    </button>
+
+    <button class="trick-button"
+        style="left:34%;top:54%;--rot:-2deg;">
+        THIS BUTTON DOES NOTHING
+    </button>
+
+    <button class="trick-button"
+        style="right:6%;top:57%;--rot:4deg;">
+        YOU SHOULDN'T BE HERE
+    </button>
+
+    <button class="trick-button"
+        style="left:20%;top:75%;--rot:-4deg;">
+        WRONG BUTTON
+    </button>
+
+    <button class="trick-button"
+        style="left:49%;top:72%;--rot:2deg;">
+        THIS ONE. TRUST ME.
+    </button>
+
+    <button class="trick-button"
+        style="right:18%;top:76%;--rot:-3deg;">
+        DO NOT TRUST THIS
+    </button>
+
+    <button class="trick-button"
+        style="left:7%;top:87%;--rot:3deg;">
+        THE OTHER BUTTON
+    </button>
+
+    <button class="trick-button"
+        style="right:7%;top:88%;--rot:-2deg;">
+        SERIOUSLY, STOP
+    </button>
+
+</section>
+
+
+<!-- =========================================================
+     PAGE 2: REAL HOME PAGE
+========================================================= -->
+
+<section id="homePage" class="screen hidden">
+
+    <div class="center-screen">
+
+        <div class="container">
+
+            <div class="card">
+
+                <div class="logo">PARADOX</div>
+
+                <p class="subtitle">
+                    A game about choices, memory, and knowing when something
+                    doesn't quite make sense.
+                </p>
+
+                <div class="section">
+
+                    <div class="section-title">
+                        Your name
+                    </div>
+
+                    <div class="name-row">
+
+                        <input
+                            id="nameInput"
+                            type="text"
+                            maxlength="24"
+                            placeholder="What would you like to be called?"
+                        >
+
+                        <button
+                            id="randomNameBtn"
+                            class="btn secondary">
+                            🎲 Random Name
+                        </button>
+
+                    </div>
+
+                </div>
+
+
+                <div class="section">
+
+                    <div class="section-title">
+                        Game length
+                    </div>
+
+                    <div class="length-grid">
+
+                        <button
+                            class="length-card selected"
+                            data-length="speed">
+
+                            <strong>⚡ Speed Run</strong>
+
+                            <span>
+                                5–10 min<br>
+                                “I have places to be. LET'S GO.”
+                            </span>
+
+                        </button>
+
+
+                        <button
+                            class="length-card"
+                            data-length="quick">
+
+                            <strong>🎮 Quick Case</strong>
+
+                            <span>
+                                10–15 min<br>
+                                “I've got a little time.”
+                            </span>
+
+                        </button>
+
+
+                        <button
+                            class="length-card"
+                            data-length="standard">
+
+                            <strong>🎲 Standard Chaos</strong>
+
+                            <span>
+                                15–20 min<br>
+                                “I'm here to actually play.”
+                            </span>
+
+                        </button>
+
+
+                        <button
+                            class="length-card"
+                            data-length="full">
+
+                            <strong>🔥 FULL CHAOS</strong>
+
+                            <span>
+                                20–30 min<br>
+                                “I have time. Give me EVERYTHING.”
+                            </span>
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+
+                <div class="section">
+
+                    <div class="mode-row">
+
+                        <div>
+
+                            <div
+                                class="section-title"
+                                style="margin-bottom:4px;">
+                                Appearance
+                            </div>
+
+                            <span
+                                class="subtitle"
+                                style="font-size:.8rem;">
+                                Dark mode is the default.
+                            </span>
+
+                        </div>
+
+
+                        <div class="mode-toggle">
+
+                            <button
+                                id="darkBtn"
+                                class="active">
+                                🌙 Dark
+                            </button>
+
+                            <button
+                                id="lightBtn">
+                                ☀️ Light
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <button
+                    id="beginBtn"
+                    class="btn full">
+                    BEGIN PARADOX 🌀
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================================================
+     GAME
+========================================================= -->
+
+<section id="gamePage" class="screen hidden">
+
+    <header class="game-top">
+
+        <div class="game-top-inner">
+
+            <div
+                id="gameLogo"
+                class="logo logo-glitch">
+                PARADOX
+            </div>
+
+            <div class="progress-wrap">
+
+                <div
+                    id="progressText"
+                    class="progress-text">
+                    1 / 1
+                </div>
+
+                <div class="progress-bar">
+
+                    <div
+                        id="progressFill"
+                        class="progress-fill">
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </header>
+
+
+    <main class="game-main">
+
+        <div class="question-card">
+
+            <div
+                id="questionNumber"
+                class="question-number">
+                QUESTION 1
+            </div>
+
+            <h1
+                id="questionText"
+                class="question">
+                Loading...
+            </h1>
+
+            <p
+                id="questionNote"
+                class="question-note">
+            </p>
+
+            <div
+                id="answers"
+                class="answers">
+            </div>
+
+            <div
+                id="noticeCheck"
+                class="notice-check hidden">
+            </div>
+
+            <div
+                id="feedback"
+                class="feedback">
+            </div>
+
+        </div>
+
+    </main>
+
+</section>
+
+
+<!-- =========================================================
+     ENDING
+========================================================= -->
+
+<section id="endPage" class="screen hidden">
+
+    <div class="center-screen">
+
+        <div class="container">
+
+            <div class="card result-card">
+
+                <div
+                    id="resultSymbol"
+                    class="result-symbol">
+                    🌀
+                </div>
+
+                <h1
+                    id="resultTitle"
+                    class="result-title">
+                    PARADOX
+                </h1>
+
+                <p
+                    id="resultText"
+                    class="result-text">
+                </p>
+
+
+                <div class="result-stats">
+
+                    <div class="stat">
+
+                        <strong
+                            id="statQuestions">
+                            0
+                        </strong>
+
+                        <span>
+                            Questions
+                        </span>
+
+                    </div>
+
+
+                    <div class="stat">
+
+                        <strong
+                            id="statChoices">
+                            0
+                        </strong>
+
+                        <span>
+                            Choices made
+                        </span>
+
+                    </div>
+
+
+                    <div class="stat">
+
+                        <strong
+                            id="statAttention">
+                            0%
+                        </strong>
+
+                        <span>
+                            Attention score
+                        </span>
+
+                    </div>
+
+                </div>
+
+
+                <div class="ending-actions">
+
+                    <button
+                        id="replayBtn"
+                        class="btn">
+                        🔄 Play Again
+                    </button>
+
+                    <button
+                        id="homeBtn"
+                        class="btn secondary">
+                        🏠 Home
+                    </button>
+
+                    <button
+                        id="copyBtn"
+                        class="btn secondary">
+                        📋 Copy Result
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<div
+    id="toast"
+    class="toast">
+</div>
+
+
+<script>
+
+/* =========================================================
+   PARADOX — GAME ENGINE
+========================================================= */
+
+const screens = {
+
+    room: document.getElementById("buttonRoom"),
+
+    home: document.getElementById("homePage"),
+
+    game: document.getElementById("gamePage"),
+
+    end: document.getElementById("endPage")
+
+};
+
+
+let state = {
+
+    name: "",
+
+    length: "speed",
+
+    questions: [],
+
+    current: 0,
+
+    choices: [],
+
+    attention: 0,
+
+    firstButton: "",
+
+    noticedParadox: false,
+
+    rememberedButton: false
+
+};
+
+
+const lengthCounts = {
+
+    speed: 8,
+
+    quick: 12,
+
+    standard: 17,
+
+    full: 24
+
+};
+
+
+/* =========================================================
+   QUESTION BANK
+========================================================= */
+
+const questionBank = [
+
+{
+    id: "q1",
+
+    text:
+        "You are given a choice between A and B. " +
+        "You choose A. What did you choose?",
+
+    note:
+        "Take the question literally.",
+
+    answers: [
+
+        { text: "A", score: 3 },
+
+        { text: "B", score: 0 },
+
+        { text: "The choice", score: 2 },
+
+        { text: "I haven't chosen yet", score: 1 }
+
+    ]
+},
+
+
+{
+    id: "q2",
+
+    text:
+        "Which is more important: the answer you give, " +
+        "or the reason you give it?",
+
+    note:
+        "There isn't necessarily one correct answer.",
+
+    answers: [
+
+        { text: "The answer", score: 2 },
+
+        { text: "The reason", score: 2 },
+
+        { text: "Both", score: 3 },
+
+        { text: "Neither", score: 1 }
+
+    ]
+},
+
+
+{
+    id: "q3",
+
+    text:
+        "A sign says: “Do not read this sentence.” " +
+        "You already read it. What happens next?",
+
+    note:
+        "Think carefully about what the sign actually says.",
+
+    answers: [
+
+        { text: "Nothing", score: 2 },
+
+        { text: "I broke the rule", score: 1 },
+
+        { text: "The sign was already read", score: 3 },
+
+        { text: "I don't know", score: 1 }
+
+    ]
+},
+
+
+{
+    id: "q4",
+
+    text:
+        "Which came first: your decision, or the moment " +
+        "you realized you had made it?",
+
+    note:
+        "You may have to separate an action from your awareness of it.",
+
+    answers: [
+
+        { text: "The decision", score: 3 },
+
+        { text: "The realization", score: 2 },
+
+        { text: "They happened together", score: 1 },
+
+        { text: "Neither", score: 1 }
+
+    ]
+},
+
+
+{
+    id: "q5",
+
+    text:
+        "Remember the button you clicked before this game began. " +
+        "Was it telling you to click it?",
+
+    note:
+        "Your answer is based on your own earlier choice.",
+
+    answers: [
+
+        { text: "Yes", score: 3 },
+
+        { text: "No", score: 3 },
+
+        { text: "I don't remember", score: 1 },
+
+        { text: "There was no button", score: 0 }
+
+    ]
+},
+
+
+{
+    id: "q6",
+
+    text:
+        "If you change your mind before making a choice, " +
+        "did you ever really make the first choice?",
+
+    note:
+        "There is more than one way to interpret this.",
+
+    answers: [
+
+        { text: "Yes", score: 2 },
+
+        { text: "No", score: 2 },
+
+        { text: "Only temporarily", score: 3 },
+
+        { text: "It depends", score: 3 }
+
+    ]
+},
+
+
+{
+    id: "q7",
+
+    text:
+        "A clock is exactly one minute slow. You check it twice " +
+        "and both times it shows the same time. Is it consistent?",
+
+    note:
+        "Consistency and accuracy are different things.",
+
+    answers: [
+
+        { text: "Yes", score: 3 },
+
+        { text: "No", score: 1 },
+
+        { text: "It's consistently wrong", score: 3 },
+
+        { text: "Not enough information", score: 2 }
+
+    ]
+},
+
+
+{
+    id: "q8",
+
+    text:
+        "Which answer are you least likely to choose?",
+
+    note:
+        "The answer itself may affect the question.",
+
+    answers: [
+
+        { text: "The first", score: 2 },
+
+        { text: "The second", score: 2 },
+
+        { text: "The third", score: 2 },
+
+        { text: "The fourth", score: 2 }
+
+    ]
+},
+
+
+{
+    id: "q9",
+
+    text:
+        "You see a message that says: “This message was not here before.” " +
+        "Can you prove it?",
+
+    note:
+        "Think about what evidence you actually have.",
+
+    answers: [
+
+        { text: "Yes", score: 1 },
+
+        { text: "No", score: 3 },
+
+        { text: "Maybe", score: 2 },
+
+        { text: "Only if I remember it", score: 3 }
+
+    ]
+},
+
+
+{
+    id: "q10",
+
+    text:
+        "If everyone agrees that something is true, " +
+        "does that make it true?",
+
+    note:
+        "Think beyond the obvious answer.",
+
+    answers: [
+
+        { text: "Yes", score: 1 },
+
+        { text: "No", score: 2 },
+
+        { text: "Sometimes", score: 3 },
+
+        { text: "Agreement isn't proof", score: 3 }
+
+    ]
+},
+
+
+{
+    id: "q11",
+
+    text:
+        "You are told that one of these answers is wrong. " +
+        "How do you know which one?",
+
+    note:
+        "The game hasn't told you which answer is wrong.",
+
+    answers: [
+
+        { text: "I don't", score: 3 },
+
+        { text: "I guess", score: 1 },
+
+        { text: "I look for a pattern", score: 2 },
+
+        { text: "I can't know for sure", score: 3 }
+
+    ]
+},
+
+
+{
+    id: "q12",
+
+    text:
+        "If you remember something differently from how it actually happened, " +
+        "which version feels real?",
+
+    note:
+        "Memory can feel certain without being perfect.",
+
+    answers: [
+
+        { text: "The memory", score: 2 },
+
+        { text: "What actually happened", score: 2 },
+
+        { text: "Both", score: 3 },
+
+        { text: "Neither", score: 1 }
+
+    ]
+},
+
+
+{
+    id: "q13",
+
+    text:
+        "A rule says: “Always follow the next rule.” " +
+        "The next rule says: “Ignore the previous rule.” " +
+        "Which one do you follow?",
+
+    note:
+        "There is a conflict built into the instructions.",
+
+    answers: [
+
+        { text: "The first rule", score: 2 },
+
+        { text: "The second rule", score: 2 },
+
+        { text: "Neither", score: 3 },
+
+        { text: "Both", score: 3 }
+
+    ]
+},
+
+
+{
+    id: "q14",
+
+    text:
+        "If you knew the game was trying to confuse you, " +
+        "would you trust a simple question more or less?",
+
+    note:
+        "Your knowledge of the game changes how you interpret it.",
+
+    answers: [
+
+        { text: "More", score: 2 },
+
+        { text: "Less", score: 2 },
+
+        { text: "It depends", score: 3 },
+
+        { text: "I wouldn't know", score: 1 }
+
+    ]
+},
+
+
+{
+    id: "q15",
+
+    text:
+        "What is the safest assumption to make when you don't have enough information?",
+
+    note:
+        "Sometimes refusing to guess is itself a decision.",
+
+    answers: [
+
+        { text: "Assume nothing", score: 3 },
+
+        { text: "Choose the most likely", score: 2 },
+
+        { text: "Ask for more information", score: 3 },
+
+        { text: "Make a guess", score: 1 }
+
+    ]
+},
+
+
+{
+    id: "q16",
+
+    text:
+        "You are asked to remember this question. Why?",
+
+    note:
+        "You may want to pay attention to it.",
+
+    answers: [
+
+        { text: "Because it might return", score: 3 },
+
+        { text: "Because the game told me to", score: 2 },
+
+        { text: "Because something is hidden", score: 3 },
+
+        { text: "I don't know", score: 1 }
+
+    ]
+},
+
+
+{
+    id: "q17",
+
+    text:
+        "If a game tells you that you made a choice you don't remember making, " +
+        "which is more trustworthy?",
+
+    note:
+        "The game has information. So do you.",
+
+    answers: [
+
+        { text: "The game", score: 1 },
+
+        { text: "My memory", score: 2 },
+
+        { text: "Neither automatically", score: 3 },
+
+        { text: "I need evidence", score: 3 }
+
+    ]
+},
+
+
+{
+    id: "q18",
+
+    text:
+        "Look at the answers carefully. Is there something about them " +
+        "that wasn't there earlier?",
+
+    note:
+        "This may or may not be a trick.",
+
+    answers: [
+
+        { text: "Yes", score: 3 },
+
+        { text: "No", score: 2 },
+
+        { text: "I think so", score: 3 },
+
+        { text: "I'm not sure", score: 2 }
+
+    ]
+},
+
+
+{
+    id: "q19",
+
+    text:
+        "If you deliberately stop trying to solve a puzzle, " +
+        "have you solved it?",
+
+    note:
+        "A strange question deserves a strange amount of thought.",
+
+    answers: [
+
+        { text: "Yes", score: 2 },
+
+        { text: "No", score: 2 },
+
+        { text: "Only by giving up", score: 3 },
+
+        { text: "The puzzle decides", score: 1 }
+
+    ]
+},
+
+
+{
+    id: "q20",
+
+    text:
+        "Which would make you trust this game less: " +
+        "a visible mistake or a mistake you couldn't prove?",
+
+    note:
+        "Think about uncertainty.",
+
+    answers: [
+
+        { text: "A visible mistake", score: 2 },
+
+        { text: "An unprovable mistake", score: 3 },
+
+        { text: "Both", score: 3 },
+
+        { text: "Neither", score: 1 }
+
+    ]
+},
+
+
+{
+    id: "q21",
+
+    text:
+        "If you noticed the game changing but nobody else did, " +
+        "would you trust yourself?",
+
+    note:
+        "Your perception is part of the puzzle.",
+
+    answers: [
+
+        { text: "Yes", score: 2 },
+
+        { text: "No", score: 1 },
+
+        { text: "I'd investigate", score: 3 },
+
+        { text: "I'd ask someone else", score: 3 }
+
+    ]
+},
+
+
+{
+    id: "q22",
+
+    text:
+        "What happens when an instruction contradicts what you can see?",
+
+    note:
+        "Which source do you trust?",
+
+    answers: [
+
+        { text: "Trust the instruction", score: 1 },
+
+        { text: "Trust what I see", score: 2 },
+
+        { text: "Question both", score: 3 },
+
+        { text: "Do neither", score: 2 }
+
+    ]
+},
+
+
+{
+    id: "q23",
+
+    text:
+        "If this question appears again later, " +
+        "will you know it appeared twice?",
+
+    note:
+        "Remember your answer.",
+
+    answers: [
+
+        { text: "Yes", score: 3 },
+
+        { text: "No", score: 1 },
+
+        { text: "I'll try", score: 2 },
+
+        { text: "It depends on what changes", score: 3 }
+
+    ]
+},
+
+
+{
+    id: "q24",
+
+    text:
+        "Final question: Do you trust what happened during this game?",
+
+    note:
+        "Think about everything you've seen.",
+
+    answers: [
+
+        { text: "Yes", score: 2 },
+
+        { text: "No", score: 2 },
+
+        { text: "Some of it", score: 3 },
+
+        { text: "I'm not sure anymore", score: 3 }
+
+    ]
+}
+
+];
+
+
+/* =========================================================
+   RANDOM NAME SYSTEM
+========================================================= */
+
+const topNames = [
+
+    "Angela Lopez",
+
+    "Nyla Harper"
+
+];
+
+
+const middleNames = [
+
+    "Jackson West",
+
+    "Lucy Chen",
+
+    "Tim Bradford",
+
+    "John Nolan",
+
+    "Wade Grey",
+
+    "Oscar Hutchinson",
+
+    "Selena Juarez"
+
+];
+
+
+const lowNames = [
+
+    "Talia Bishop",
+
+    "Grey",
+
+    "Brad Hayes",
+
+    "Elijah Vestri",
+
+    "Aaron Thorsen"
+
+];
+
+
+function weightedRandomName() {
+
+    const pool = [];
+
+
+    topNames.forEach(name => {
+
+        for (let i = 0; i < 5; i++) {
+
+            pool.push(name);
+
+        }
+
+    });
+
+
+    middleNames.forEach(name => {
+
+        for (let i = 0; i < 2; i++) {
+
+            pool.push(name);
+
+        }
+
+    });
+
+
+    lowNames.forEach(name => {
+
+        pool.push(name);
+
+    });
+
+
+    return pool[
+        Math.floor(
+            Math.random() * pool.length
+        )
+    ];
+
+}
+
+
+document
+    .getElementById("randomNameBtn")
+    .addEventListener("click", () => {
+
+        document.getElementById("nameInput").value =
+            weightedRandomName();
+
+        showToast("Random name selected 🎲");
+
+    });
+
+
+/* =========================================================
+   PAGE 1 BUTTONS
+========================================================= */
+
+document
+    .querySelectorAll(".trick-button")
+    .forEach(button => {
+
+        button.addEventListener("click", () => {
+
+            state.firstButton =
+                button.textContent.trim();
+
+            screens.room.classList.add("hidden");
+
+            screens.home.classList.remove("hidden");
+
+            window.scrollTo(0, 0);
+
+        });
+
+    });
+
+
+/* =========================================================
+   LENGTH SELECTION
+========================================================= */
+
+document
+    .querySelectorAll(".length-card")
+    .forEach(card => {
+
+        card.addEventListener("click", () => {
+
+            document
+                .querySelectorAll(".length-card")
+                .forEach(c =>
+                    c.classList.remove("selected")
+                );
+
+            card.classList.add("selected");
+
+            state.length =
+                card.dataset.length;
+
+        });
+
+    });
+
+
+/* =========================================================
+   THEME
+========================================================= */
+
+function setTheme(theme) {
+
+    if (theme === "light") {
+
+        document.body.classList.add("light");
+
+        document
+            .getElementById("lightBtn")
+            .classList.add("active");
+
+        document
+            .getElementById("darkBtn")
+            .classList.remove("active");
+
+        localStorage.setItem(
+            "paradoxTheme",
+            "light"
+        );
+
+    } else {
+
+        document.body.classList.remove("light");
+
+        document
+            .getElementById("darkBtn")
+            .classList.add("active");
+
+        document
+            .getElementById("lightBtn")
+            .classList.remove("active");
+
+        localStorage.setItem(
+            "paradoxTheme",
+            "dark"
+        );
+
+    }
+
+}
+
+
+document
+    .getElementById("darkBtn")
+    .addEventListener(
+        "click",
+        () => setTheme("dark")
+    );
+
+
+document
+    .getElementById("lightBtn")
+    .addEventListener(
+        "click",
+        () => setTheme("light")
+    );
+
+
+const savedTheme =
+    localStorage.getItem("paradoxTheme");
+
+
+if (savedTheme) {
+
+    setTheme(savedTheme);
+
+}
+
+
+/* =========================================================
+   START GAME
+========================================================= */
+
+document
+    .getElementById("beginBtn")
+    .addEventListener("click", () => {
+
+        const inputName =
+            document
+                .getElementById("nameInput")
+                .value
+                .trim();
+
+
+        state.name =
+            inputName || "Player";
+
+
+        state.current = 0;
+
+        state.choices = [];
+
+        state.attention = 0;
+
+        state.noticedParadox = false;
+
+        state.rememberedButton = false;
+
+
+        const count =
+            lengthCounts[state.length];
+
+
+        state.questions =
+            buildQuestionSet(count);
+
+
+        screens.home.classList.add("hidden");
+
+        screens.game.classList.remove("hidden");
+
+
+        window.scrollTo(0, 0);
+
+
+        renderQuestion();
+
+    });
+
+
+/* =========================================================
+   BUILD QUESTION SET
+========================================================= */
+
+function buildQuestionSet(count) {
+
+    let pool = [...questionBank]
+        .filter(q => q.id !== "q3" && q.id !== "q5");
+
+
+    pool.sort(() => Math.random() - .5);
+
+
+    const targetCount =
+        Math.min(
+            count,
+            questionBank.length
+        );
+
+
+    const selected =
+        pool.slice(
+            0,
+            Math.max(
+                0,
+                targetCount - 2
+            )
+        );
+
+
+    /*
+        Q3 and Q5 are guaranteed to appear.
+
+        Q3 is deliberately placed in position 3
+        so Q7 can repeat the actual Q3.
+    */
+
+    if (targetCount >= 3) {
+
+        selected.splice(
+            2,
+            0,
+            questionBank.find(
+                q => q.id === "q3"
+            )
+        );
+
+    }
+
+
+    if (
+        targetCount >= 5 &&
+        !selected.some(
+            q => q.id === "q5"
+        )
+    ) {
+
+        selected.push(
+            questionBank.find(
+                q => q.id === "q5"
+            )
+        );
+
+    }
+
+
+    while (
+        selected.length >
+        targetCount
+    ) {
+
+        selected.pop();
+
+    }
+
+
+    /*
+        Repeated-question twist:
+
+        Q7 is always an exact copy
+        of the actual Q3.
+    */
+
+    if (selected.length >= 7) {
+
+        const original =
+            questionBank.find(
+                q => q.id === "q3"
+            );
+
+
+        const repeated = {
+
+            id:
+                "repeat-q3",
+
+            text:
+                original.text,
+
+            note:
+                "Wait. Haven't you seen this before?",
+
+            answers:
+                original.answers.map(
+                    a => ({...a})
+                )
+
+        };
+
+
+        selected[6] = repeated;
+
+    }
+
+
+    return selected;
+
+}
+
+
+/* =========================================================
+   RENDER QUESTION
+========================================================= */
+
+function renderQuestion() {
+
+    const q =
+        state.questions[state.current];
+
+
+    if (!q) {
+
+        finishGame();
+
+        return;
+
+    }
+
+
+    const total =
+        state.questions.length;
+
+
+    const currentNumber =
+        state.current + 1;
+
+
+    document
+        .getElementById("questionNumber")
+        .textContent =
+        `QUESTION ${currentNumber}`;
+
+
+    document
+        .getElementById("progressText")
+        .textContent =
+        `${currentNumber} / ${total}`;
+
+
+    document
+        .getElementById("progressFill")
+        .style.width =
+        `${(currentNumber / total) * 100}%`;
+
+
+    let displayText =
+        q.text;
+
+
+    let displayNote =
+        q.note || "";
+
+
+    /*
+        FIRST BUTTON CONSEQUENCE
+
+        The button choice genuinely changes
+        what the player sees later.
+    */
+
+    if (q.id === "q5") {
+
+        if (
+            state.firstButton
+                .toLowerCase()
+                .includes("do not") ||
+
+            state.firstButton
+                .toLowerCase()
+                .includes("don't") ||
+
+            state.firstButton
+                .toLowerCase()
+                .includes("ignore") ||
+
+            state.firstButton
+                .toLowerCase()
+                .includes("wrong") ||
+
+            state.firstButton
+                .toLowerCase()
+                .includes("stop") ||
+
+            state.firstButton
+                .toLowerCase()
+                .includes("shouldn't") ||
+
+            state.firstButton
+                .toLowerCase()
+                .includes("not trust")
+        ) {
+
+            displayText =
+                "Remember the button you clicked before this game began. " +
+                "It told you NOT to trust it. Did you listen?";
+
+            displayNote =
+                "The game remembers more than you might expect.";
+
+        } else {
+
+            displayText =
+                "Remember the button you clicked before this game began. " +
+                "It encouraged you to click it. Did you trust it?";
+
+            displayNote =
+                "Your first decision may matter more than you thought.";
+
+        }
+
+    }
+
+
+    document
+        .getElementById("questionText")
+        .textContent =
+        displayText;
+
+
+    document
+        .getElementById("questionNote")
+        .textContent =
+        displayNote;
+
+
+    const answersBox =
+        document.getElementById("answers");
+
+
+    const noticeBox =
+        document.getElementById("noticeCheck");
+
+
+    answersBox.innerHTML = "";
+
+    noticeBox.innerHTML = "";
+
+    noticeBox.classList.add("hidden");
+
+
+    document
+        .getElementById("feedback")
+        .textContent = "";
+
+
+    q.answers.forEach(
+        (answer, index) => {
+
+            const btn =
+                document.createElement("button");
+
+
+            btn.className =
+                "answer";
+
+
+            btn.textContent =
+                answer.text;
+
+
+            btn.addEventListener(
+                "click",
+                () => {
+
+                    chooseAnswer(
+                        answer,
+                        index
+                    );
+
+                }
+            );
+
+
+            answersBox.appendChild(btn);
+
+        }
+    );
+
+
+    /*
+        Slightly random chance of logo glitch.
+    */
+
+    if (Math.random() < 0.16) {
+
+        setTimeout(
+            triggerLogoGlitch,
+            400 +
+            Math.random() * 1800
+        );
+
+    }
+
+}
+
+
+/* =========================================================
+   CHOOSE ANSWER
+========================================================= */
+
+function chooseAnswer(answer, index) {
+
+    const q =
+        state.questions[state.current];
+
+
+    const buttons =
+        document.querySelectorAll(".answer");
+
+
+    buttons.forEach(
+        btn => btn.disabled = true
+    );
+
+
+    buttons[index]
+        .classList
+        .add("selected");
+
+
+    state.choices.push({
+
+        question:
+            q.id,
+
+        answer:
+            answer.text,
+
+        score:
+            answer.score || 0
+
+    });
+
+
+    /*
+        ATTENTION SCORE
+
+        Normal answers do NOT automatically increase
+        the attention score.
+
+        Attention is earned by noticing or remembering
+        things that the game deliberately hides.
+    */
+
+    if (q.id === "q5") {
+
+        const buttonText =
+            state.firstButton.toLowerCase();
+
+
+        const wasDiscouraging =
+
+            buttonText.includes("do not") ||
+
+            buttonText.includes("don't") ||
+
+            buttonText.includes("ignore") ||
+
+            buttonText.includes("wrong") ||
+
+            buttonText.includes("stop") ||
+
+            buttonText.includes("shouldn't") ||
+
+            buttonText.includes("not trust");
+
+
+        const answerText =
+            answer.text.toLowerCase();
+
+
+        state.rememberedButton =
+
+            (
+                wasDiscouraging &&
+                answerText === "no"
+            ) ||
+
+            (
+                !wasDiscouraging &&
+                answerText === "yes"
+            );
+
+
+        if (state.rememberedButton) {
+
+            state.attention += 4;
+
+        }
+
+    }
+
+    else if (q.id === "q16") {
+
+        if (
+
+            answer.text ===
+            "Because it might return" ||
+
+            answer.text ===
+            "Because something is hidden"
+
+        ) {
+
+            state.attention += 2;
+
+        }
+
+    }
+
+    else if (q.id === "q18") {
+
+        if (
+
+            answer.text === "Yes" ||
+
+            answer.text === "I think so"
+
+        ) {
+
+            state.attention += 2;
+
+        }
+
+    }
+
+    else if (q.id === "q21") {
+
+        if (
+
+            answer.text === "I'd investigate" ||
+
+            answer.text === "I'd ask someone else"
+
+        ) {
+
+            state.attention += 2;
+
+        }
+
+    }
+
+    else if (q.id === "q23") {
+
+        if (
+
+            answer.text === "Yes" ||
+
+            answer.text ===
+            "It depends on what changes"
+
+        ) {
+
+            state.attention += 2;
+
+        }
+
+    }
+
+
+    const feedback =
+        document.getElementById("feedback");
+
+
+    const specialMessages = [
+
+        "Interesting.",
+
+        "Noted.",
+
+        "Are you sure?",
+
+        "Okay.",
+
+        "We'll remember that.",
+
+        "That's one way to answer.",
+
+        "Keep going.",
+
+        "Hmm.",
+
+        "You chose that."
+
+    ];
+
+
+    feedback.textContent =
+        specialMessages[
+            Math.floor(
+                Math.random() *
+                specialMessages.length
+            )
+        ];
+
+
+    /*
+        REPEATED QUESTION
+
+        The player gets a memory test.
+    */
+
+    if (
+        q.id.startsWith("repeat-")
+    ) {
+
+        setTimeout(
+            showNoticeCheck,
+            650
+        );
+
+        return;
+
+    }
+
+
+    setTimeout(() => {
+
+        state.current++;
+
+        renderQuestion();
+
+    }, 900);
+
+}
+
+
+/* =========================================================
+   NOTICE CHECK
+========================================================= */
+
+function showNoticeCheck() {
+
+    const answersBox =
+        document.getElementById("answers");
+
+
+    const noticeBox =
+        document.getElementById("noticeCheck");
+
+
+    const feedback =
+        document.getElementById("feedback");
+
+
+    answersBox.innerHTML = "";
+
+
+    feedback.textContent =
+        "Something about that question may have felt familiar.";
+
+
+    noticeBox.classList.remove("hidden");
+
+
+    const options = [
+
+        {
+
+            text:
+                "I remember seeing that question earlier.",
+
+            noticed:
+                true
+
+        },
+
+
+        {
+
+            text:
+                "It felt familiar, but I'm not sure.",
+
+            noticed:
+                false
+
+        },
+
+
+        {
+
+            text:
+                "No, I didn't notice anything.",
+
+            noticed:
+                false
+
+        },
+
+
+        {
+
+            text:
+                "Wait... something was different.",
+
+            noticed:
+                true
+
+        }
+
+    ];
+
+
+    options.forEach(option => {
+
+        const btn =
+            document.createElement("button");
+
+
+        btn.textContent =
+            option.text;
+
+
+        btn.addEventListener(
+            "click",
+            () => {
+
+                noticeBox
+                    .querySelectorAll("button")
+                    .forEach(
+                        b => b.disabled = true
+                    );
+
+
+                if (option.noticed) {
+
+                    state.noticedParadox = true;
+
+                    state.attention += 3;
+
+                    feedback.textContent =
+                        "You remembered.";
+
+                } else {
+
+                    feedback.textContent =
+                        "Interesting.";
+
+                }
+
+
+                setTimeout(() => {
+
+                    noticeBox.innerHTML = "";
+
+                    noticeBox.classList.add("hidden");
+
+                    state.current++;
+
+                    renderQuestion();
+
+                }, 850);
+
+            }
+        );
+
+
+        noticeBox.appendChild(btn);
+
+    });
+
+}
+
+
+/* =========================================================
+   LOGO GLITCH
+========================================================= */
+
+function triggerLogoGlitch() {
+
+    const logo =
+        document.getElementById("gameLogo");
+
+
+    if (
+        !logo ||
+        screens.game.classList.contains("hidden")
+    ) {
+
+        return;
+
+    }
+
+
+    logo.innerHTML =
+        `PAR<span class="eye"></span>D<span class="eye"></span>X`;
+
+
+    logo.classList.add("blink");
+
+
+    setTimeout(() => {
+
+        logo.classList.remove("blink");
+
+        logo.textContent = "PARADOX";
+
+    }, 1550);
+
+}
+
+
+/* =========================================================
+   MAXIMUM ATTENTION SCORE
+========================================================= */
+
+function calculateMaximumAttention() {
+
+    let max = 0;
+
+
+    state.questions.forEach(q => {
+
+        if (
+            q.id === "q5"
+        ) {
+
+            max += 4;
+
+        }
+
+        else if (
+            q.id === "q16"
+        ) {
+
+            max += 2;
+
+        }
+
+        else if (
+            q.id === "q18"
+        ) {
+
+            max += 2;
+
+        }
+
+        else if (
+            q.id === "q21"
+        ) {
+
+            max += 2;
+
+        }
+
+        else if (
+            q.id === "q23"
+        ) {
+
+            max += 2;
+
+        }
+
+
+        if (
+            q.id.startsWith("repeat-")
+        ) {
+
+            max += 3;
+
+        }
+
+    });
+
+
+    return max;
+
+}
+
+
+/* =========================================================
+   ENDINGS
+========================================================= */
+
+function finishGame() {
+
+    screens.game.classList.add("hidden");
+
+    screens.end.classList.remove("hidden");
+
+
+    const total =
+        state.questions.length;
+
+
+    const maximumAttention =
+        calculateMaximumAttention();
+
+
+    const attentionPercentage =
+        maximumAttention > 0
+
+            ? Math.min(
+                100,
+                Math.round(
+                    (
+                        state.attention /
+                        maximumAttention
+                    ) * 100
+                )
+            )
+
+            : 0;
+
+
+    document
+        .getElementById("statQuestions")
+        .textContent =
+        total;
+
+
+    document
+        .getElementById("statChoices")
+        .textContent =
+        state.choices.length;
+
+
+    document
+        .getElementById("statAttention")
+        .textContent =
+        attentionPercentage + "%";
+
+
+    let title;
+
+    let symbol;
+
+    let text;
+
+
+    /*
+        SECRET ENDING:
+
+        The player must:
+
+        1. Play a non-speed game.
+        2. Have high attention.
+        3. Remember the repeated question.
+    */
+
+    if (
+
+        state.length !== "speed" &&
+
+        attentionPercentage >= 72 &&
+
+        state.noticedParadox === true
+
+    ) {
+
+        title =
+            "YOU NOTICED";
+
+
+        symbol =
+            "👁️";
+
+
+        text =
+            `${state.name}, you didn't just play the game. ` +
+            `You paid attention to the things that didn't quite fit. ` +
+            `When something repeated, you remembered it. ` +
+            `Most people move forward. You stopped and looked twice. ` +
+            `Maybe that's the important part.`;
+
+    }
+
+    else {
+
+        /*
+            NORMAL ENDINGS are based on the player's
+            actual choices instead of being completely random.
+        */
+
+        const highScoreChoices =
+            state.choices.filter(
+                c => c.score >= 3
+            ).length;
+
+
+        const rebelliousChoices =
+            state.choices.filter(c => {
+
+                const a =
+                    c.answer.toLowerCase();
+
+
+                return
+
+                    a.includes("neither") ||
+
+                    a.includes("no") ||
+
+                    a.includes("depends") ||
+
+                    a.includes("question") ||
+
+                    a.includes("investigate") ||
+
+                    a.includes("ignore");
+
+            }).length;
+
+
+        if (
+            attentionPercentage >= 60
+        ) {
+
+            title =
+                "THE OBSERVER";
+
+
+            symbol =
+                "👁️";
+
+
+            text =
+                `${state.name}, you paid attention to the details that ` +
+                `were easiest to miss. You remembered important moments ` +
+                `and looked twice when something felt familiar.`;
+
+        }
+
+        else if (
+            rebelliousChoices >=
+            Math.ceil(
+                state.choices.length * 0.28
+            )
+        ) {
+
+            title =
+                "THE REBEL";
+
+
+            symbol =
+                "🎭";
+
+
+            text =
+                `${state.name}, you weren't afraid to question the ` +
+                `instructions. Your choices show that you didn't blindly ` +
+                `accept everything the game put in front of you.`;
+
+        }
+
+        else if (
+            highScoreChoices >=
+            Math.ceil(
+                state.choices.length * 0.45
+            )
+        ) {
+
+            title =
+                "THE LOGICAL ONE";
+
+
+            symbol =
+                "🧠";
+
+
+            text =
+                `${state.name}, you looked for patterns, questioned ` +
+                `assumptions, and consistently chose answers that showed ` +
+                `careful reasoning.`;
+
+        }
+
+        else {
+
+            title =
+                "THE PARADOX";
+
+
+            symbol =
+                "🌀";
+
+
+            text =
+                `${state.name}, you adapted when the rules became less ` +
+                `reliable. You didn't need everything to make sense before ` +
+                `moving forward.`;
+
+        }
+
+    }
+
+
+    document
+        .getElementById("resultTitle")
+        .textContent =
+        title;
+
+
+    document
+        .getElementById("resultSymbol")
+        .textContent =
+        symbol;
+
+
+    document
+        .getElementById("resultText")
+        .textContent =
+        text;
+
+}
+
+
+/* =========================================================
+   REPLAY
+========================================================= */
+
+document
+    .getElementById("replayBtn")
+    .addEventListener("click", () => {
+
+        state.current = 0;
+
+        state.choices = [];
+
+        state.attention = 0;
+
+        state.noticedParadox = false;
+
+        state.rememberedButton = false;
+
+
+        state.questions =
+            buildQuestionSet(
+                lengthCounts[state.length]
+            );
+
+
+        screens.end.classList.add("hidden");
+
+        screens.game.classList.remove("hidden");
+
+
+        window.scrollTo(0, 0);
+
+
+        renderQuestion();
+
+    });
+
+
+/* =========================================================
+   HOME
+========================================================= */
+
+document
+    .getElementById("homeBtn")
+    .addEventListener("click", () => {
+
+        screens.end.classList.add("hidden");
+
+        screens.home.classList.remove("hidden");
+
+        window.scrollTo(0, 0);
+
+    });
+
+
+/* =========================================================
+   COPY RESULT
+========================================================= */
+
+document
+    .getElementById("copyBtn")
+    .addEventListener("click", async () => {
+
+        const title =
+            document
+                .getElementById("resultTitle")
+                .textContent;
+
+
+        const text =
+            document
+                .getElementById("resultText")
+                .textContent;
+
+
+        const result =
+            `I played PARADOX and got "${title}" 🌀\n\n${text}`;
+
+
+        try {
+
+            if (
+                navigator.clipboard &&
+                window.isSecureContext
+            ) {
+
+                await navigator
+                    .clipboard
+                    .writeText(result);
+
+            }
+
+            else {
+
+                throw new Error(
+                    "Clipboard API unavailable"
+                );
+
+            }
+
+
+            showToast(
+                "Result copied 📋"
+            );
+
+        }
+
+        catch {
+
+            try {
+
+                const fallback =
+                    document.createElement(
+                        "textarea"
+                    );
+
+
+                fallback.value =
+                    result;
+
+
+                fallback.style.position =
+                    "fixed";
+
+
+                fallback.style.opacity =
+                    "0";
+
+
+                document.body.appendChild(
+                    fallback
+                );
+
+
+                fallback.focus();
+
+                fallback.select();
+
+
+                const copied =
+                    document.execCommand(
+                        "copy"
+                    );
+
+
+                fallback.remove();
+
+
+                showToast(
+
+                    copied
+
+                        ? "Result copied 📋"
+
+                        : "Couldn't copy automatically."
+
+                );
+
+            }
+
+            catch {
+
+                showToast(
+                    "Couldn't copy automatically."
+                );
+
+            }
+
+        }
+
+    });
+
+
+/* =========================================================
+   TOAST
+========================================================= */
+
+let toastTimer;
+
+
+function showToast(message) {
+
+    const toast =
+        document.getElementById("toast");
+
+
+    toast.textContent =
+        message;
+
+
+    toast.classList.add("show");
+
+
+    clearTimeout(
+        toastTimer
+    );
+
+
+    toastTimer =
+        setTimeout(() => {
+
+            toast.classList.remove("show");
+
+        }, 2200);
+
+}
+
+
+/* =========================================================
+   FIRST BUTTON HIDDEN BEHAVIOUR
+========================================================= */
+
+setInterval(() => {
+
+    if (
+
+        !screens.game.classList.contains("hidden") &&
+
+        state.firstButton &&
+
+        Math.random() < 0.07
+
+    ) {
+
+        const feedback =
+            document.getElementById("feedback");
+
+
+        if (
+
+            feedback &&
+
+            Math.random() < 0.45
+
+        ) {
+
+            feedback.textContent =
+                "You chose a different button at the beginning.";
+
+        }
+
+    }
+
+}, 2500);
+
+
+/* =========================================================
+   KEYBOARD SUPPORT
+========================================================= */
+
+document.addEventListener(
+    "keydown",
+    event => {
+
+        if (event.key === "Enter") {
+
+            if (
+                !screens.home
+                    .classList
+                    .contains("hidden")
+            ) {
+
+                const input =
+                    document.getElementById(
+                        "nameInput"
+                    );
+
+
+                if (
+                    document.activeElement === input
+                ) {
+
+                    document
+                        .getElementById("beginBtn")
+                        .click();
+
+                }
+
+            }
+
+        }
+
+    }
+);
+
+
+/* =========================================================
+   INITIAL STATE
+========================================================= */
+
+setTheme(
+    savedTheme || "dark"
+);
+
+</script>
+
+</body>
+</html>
